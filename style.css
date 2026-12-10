@@ -917,3 +917,290 @@ nav {
         transform: translateY(0);
     }
 }
+
+/* =================================
+   PORTFOLIO ALIGNMENT IMPROVEMENTS
+================================= */
+
+/* Global layout */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.container {
+    width: min(90%, 1150px);
+    margin: 0 auto;
+}
+
+/* Navigation alignment */
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding-right: 0;
+}
+
+nav a {
+    white-space: nowrap;
+}
+
+/* Hero section */
+.hero {
+    border: none;
+    min-height: 100vh;
+}
+
+.hero-content {
+    gap: 45px;
+    align-items: center;
+}
+
+.hero-text {
+    min-width: 0;
+}
+
+.hero-description {
+    line-height: 1.8;
+}
+
+/* Profile image */
+.hero img {
+    width: 145px;
+    height: 145px;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.hero img:hover {
+    width: 145px;
+    height: 145px;
+    transform: scale(1.05);
+}
+
+/* Section headings */
+.section-heading {
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    line-height: 1.2;
+}
+
+/* About section */
+.about-grid {
+    align-items: start;
+    gap: 45px;
+}
+
+.about-info {
+    align-content: start;
+}
+
+/* Skills section */
+.skills-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.skill-card {
+    min-width: 0;
+    height: 100%;
+}
+
+/* Project section */
+#project {
+    width: 90%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 90px 0;
+}
+
+#project > h2 {
+    font-size: 42px;
+    margin-bottom: 40px;
+    letter-spacing: -1px;
+}
+
+#project .project-card {
+    display: block;
+    padding: 35px;
+    margin-bottom: 25px;
+    background: #f7f7f7;
+    border: 1px solid #eeeeee;
+    border-radius: 14px;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+#project .project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+#project .project-card h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+    color: #111111;
+}
+
+#project .project-card p {
+    color: #555555;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+#project .project-card a {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 10px 20px;
+    background: #111111;
+    color: white;
+    border-radius: 6px;
+}
+
+#project .project-card a:hover {
+    background: #6c5ce7;
+}
+
+/* Education and certification */
+.timeline,
+.cert-grid {
+    width: 100%;
+}
+
+.cert-card {
+    height: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* Contact section */
+.contact-grid {
+    align-items: start;
+    gap: 45px;
+}
+
+.contact-details a {
+    overflow-wrap: anywhere;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hero-card {
+        display: none;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .cert-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .nav-container {
+        height: 65px;
+    }
+
+    nav {
+        top: 65px;
+        gap: 18px;
+        padding: 20px;
+        align-items: center;
+    }
+
+    nav a {
+        font-size: 16px;
+    }
+
+    .hero {
+        padding-top: 90px;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 10vw, 55px);
+        letter-spacing: -2px;
+    }
+
+    .hero h2 {
+        font-size: 24px;
+    }
+
+    .hero-buttons {
+        flex-wrap: wrap;
+    }
+
+    .about-info {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #project {
+        padding: 65px 0;
+    }
+
+    #project .project-card {
+        padding: 25px;
+    }
+
+    #project .project-card h3 {
+        font-size: 21px;
+    }
+
+    .cert-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 450px) {
+    .skills-grid,
+    .about-info {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .section {
+        padding: 70px 0;
+    }
+
+    #project > h2 {
+        font-size: 32px;
+    }
+}
